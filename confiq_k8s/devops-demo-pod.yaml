@@ -1,0 +1,32 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: devops-demo-pod-new
+spec:
+  containers:
+    - name: demo-docker-container-new
+      image: alpine
+      command: ["sleep", "3600"]
+      env:
+        - name: LEVELS
+          valueFrom:
+            configMapKeyRef:
+              name: devops-demo
+              key: levels
+        - name: LEVEL_PROPERTIES_FILE_NAME
+          valueFrom:
+            configMapKeyRef:
+              name: devops-demo
+              key: level_properties_file_name
+      volumeMounts:
+        - name: config
+          mountPath: "/config"
+          readOnly: true
+  volumes:
+    - name: config
+      configMap:
+        name: devops-demo
+        items:
+          - key: "level.properties"
+            path: "level.properties"
+

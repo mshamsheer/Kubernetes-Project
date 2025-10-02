@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: django-todo-dep
+  labels:
+    app: django-app
+  namespace: django-todo
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: django-app
+  template:
+    metadata:
+      labels:
+        app: django-app
+    spec:
+      containers:
+        - name: django-todo-ctr
+          image: mrsonu09/react-django-app:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+
